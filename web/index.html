@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bg-lights</title>
+<style>
+@font-face { font-family: "JJSans"; src: url("/fonts/jj-sans-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "JJSans"; src: url("/fonts/jj-sans-700.woff2") format("woff2"); font-weight: 700; }
+:root { color-scheme: light dark; --bg: #f5f5f7; --card: #fff; --fg: #1d1d1f; --sub: #6e6e73;
+  --green: #30d158; --red: #ff3b30; --orange: #ff9f0a; --gray: #8e8e93; }
+@media (prefers-color-scheme: dark) { :root { --bg: #000; --card: #1c1c1e; --fg: #f5f5f7; --sub: #98989d; } }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; background: var(--bg); color: var(--fg);
+  font-family: "JJSans", -apple-system, system-ui, sans-serif; }
+header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px; }
+h1 { font-size: 22px; margin: 0; }
+#meta { color: var(--sub); font-size: 13px; }
+#grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.card { background: var(--card); border-radius: 14px; padding: 14px 16px; display: flex; gap: 12px; align-items: center; }
+.lamp { width: 18px; height: 18px; border-radius: 50%; flex: none; background: var(--gray); }
+.green { background: var(--green); animation: breath 2.4s ease-in-out infinite; }
+.red { background: var(--red); animation: blink 1s steps(2) infinite; }
+.orange { background: var(--orange); }
+.fire { background: none; font-size: 18px; line-height: 18px; text-align: center; }
+.fire::before { content: "🔥"; }
+@keyframes breath { 50% { opacity: .35; } }
+@keyframes blink { 50% { opacity: .2; } }
+.name { font-weight: 700; font-size: 15px; }
+.text { color: var(--sub); font-size: 13px; margin-top: 2px; }
+.empty { color: var(--sub); }
+</style>
+</head>
+<body>
+<header><h1>bg-lights</h1><span id="meta">讀取中…</span></header>
+<div id="grid"></div>
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+async function load() {
+  const meta = document.getElementById("meta"), grid = document.getElementById("grid");
+  try {
+    const r = await fetch("/status.json", {cache: "no-store"});
+    const items = await r.json();
+    const bad = items.filter(x => x.color === "red").length;
+    meta.textContent = `${items.length} 顆燈・${bad ? bad + " 顆紅燈" : "全部正常"}・${new Date().toLocaleTimeString()} 更新`;
+    grid.innerHTML = items.map(x => `<div class="card"><div class="lamp ${esc(x.color)}"></div>
+      <div><div class="name">${esc(x.name)}</div><div class="text">${esc(x.text)}</div></div></div>`).join("")
+      || '<p class="empty">還沒有燈。請 Claude「加一顆燈」。</p>';
+  } catch (e) {
+    meta.textContent = "讀不到 status.json（看門狗還沒跑過？）";
+  }
+}
+load(); setInterval(load, 10000);
+</script>
+</body>
+</html>

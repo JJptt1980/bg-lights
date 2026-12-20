@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bg-lights｜讓 Claude 指揮多家 AI，一眼看到誰在做事</title>
+<meta name="description" content="讓 Claude 當指揮、帶多家 AI 一起做事。這個 Claude Code 外掛每分鐘檢查每個 AI 工作有沒有在做，停了自動重開，修不好就留提醒，下次對話先告訴 Claude。">
+<meta property="og:title" content="bg-lights｜派出去的 AI，到底有沒有在做事？">
+<meta property="og:description" content="Claude 當指揮、多家 AI 一起做事；誰在做、誰停了一眼看到，停了自動修。Claude Code 外掛，免費開源。">
+<meta property="og:image" content="https://jjptt1980.github.io/bg-lights/landing/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top"><span class="dot g" id="brand-dot"></span>bg-lights</a>
+  <nav><a href="#how">怎麼運作</a><a href="#install">安裝</a><a href="https://github.com/JJptt1980/bg-lights">GitHub</a></nav>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Claude Code 外掛・免費開源</p>
+    <h1>Claude 指揮多家 AI，<br>一眼看到誰在做事。</h1>
+    <p class="lead">每分鐘檢查一次，停了自動重開，修不好就留提醒，下次對話先告訴 Claude。<br>修法存下來，下次自動修，少花 Claude 額度。</p>
+    <div class="cta">
+      <a class="btn primary" href="#install">兩行安裝</a>
+      <a class="btn" href="#how">了解怎麼運作</a>
+    </div>
+  </div>
+  <div class="hero-board" aria-label="看板示意動畫">
+    <div class="board-head"><b>bg-lights</b><span id="demo-meta">2 個工作＋Claude 指揮</span></div>
+    <div class="lamp-card"><span class="dot g"></span><div><b>Claude（指揮）</b><small>派工、做決定</small></div></div>
+    <div class="lamp-card" id="demo-card"><span class="dot g" id="demo-dot"></span><div><b>翻譯（免費 AI）</b><small id="demo-text">1 分鐘前有動靜</small></div></div>
+    <div class="lamp-card"><svg class="icon fire" aria-hidden="true"><use href="icons.svg#flame"/></svg><div><b>摘要（另一家 AI）</b><small>今天額度用完，不亂修</small></div></div>
+    <p class="note">示意動畫：翻譯停了 → 變紅 → 自動重開 → 變回綠</p>
+  </div>
+</section>
+
+<section class="pain band">
+  <div class="pain-text">
+    <p class="eyebrow">為什麼要做</p>
+  <h2>多家 AI 一起做事，最怕什麼？</h2>
+    <p class="punch">Claude 應該拿來<strong>動腦、做決定</strong>，不是一直幫你看門。</p>
+    <img class="photo" src="photo-night.jpg" width="1024" height="1024" loading="lazy" alt="晚上電腦在桌上亮著綠燈看門，人在沙發上休息（AI 生成圖片）">
+  </div>
+  <div class="grid2">
+    <div class="card"><b>半夜就停了</b><p>派出去的 AI 工作（或任何排程程式）兩點就停了，早上才發現。</p></div>
+    <div class="card"><b>不知道是誰停了</b><p>好幾家 AI 同時跑，誰在做、誰停了，一眼看不出來。</p></div>
+    <div class="card"><b>額度用完了</b><p>免費額度用光，它就默默停下來。</p></div>
+    <div class="card"><b>每次都叫 Claude</b><p>同樣的「重開一下」一天好幾次，Claude 額度都花在這。</p></div>
+  </div>
+</section>
+
+<section id="how" class="how">
+  <p class="eyebrow">怎麼運作</p>
+  <h2>每分鐘自動做這四件事</h2>
+  <ol class="steps">
+    <li><span class="num" aria-hidden="true">1</span><div><b>看有沒有在做</b><p>每個 AI 工作多久前有動靜、還在不在跑。</p></div></li>
+    <li><span class="num" aria-hidden="true">2</span><div><b>停了自動重開</b><p>重開前先確認它真的停了，不會重複開兩個（範例設定就是這樣寫）。</p></div></li>
+    <li><span class="num" aria-hidden="true">3</span><div><b>確認真的好了</b><p>重開後再檢查一次，真的有在做才算數。</p></div></li>
+    <li><span class="num" aria-hidden="true">4</span><div><b>修不好就留提醒</b><p>它不會自己吵醒 Claude；等你下次跟 Claude 說話，它會先收到提醒（透過 Claude Code hook）。修好一次就把方法存起來，下次自動修。</p></div></li>
+  </ol>
+  <figure class="loop-fig"><img src="photo-loop.jpg" width="1024" height="1280" loading="lazy" alt="循環圖：檢查有沒有在做 → 停了自動重開 → 確認真的好了 → 修不好就留言給 Claude，修好的方法記下來（AI 生成插圖）"></figure>
+</section>
+
+<section class="shots band">
+  <p class="eyebrow">實際畫面</p>
+  <h2>看板長這樣（真的實測過）</h2>
+  <p class="sub">一顆燈＝一個被盯的工作。綠色＝有在做事，紅色＝停了，火焰＝額度用完、不亂修。下面是本機實測：故意把一個工作停掉，那次 58 秒後它自己恢復。</p>
+  <div class="grid3">
+    <figure><img src="../docs/screenshots/board-green.png" alt="全部綠燈的看板"><figcaption class="ok">平常：全部有在做事</figcaption></figure>
+    <figure><img src="../docs/screenshots/board-red.png" alt="一顆紅燈的看板"><figcaption class="bad">手動停掉：變紅，自動重開中</figcaption></figure>
+    <figure><img src="../docs/screenshots/board-fixed.png" alt="修好後恢復綠燈"><figcaption class="ok">修好：又回到有在做事</figcaption></figure>
+  </div>
+  <div class="term">
+    <div class="term-bar">自動修不好時，Claude 下次會先收到這段提醒</div>
+<pre>🚨 bg-lights：以下燈紅了、自動修不好，請先處理
+- Demo worker：沒在動 3 分鐘・今天自動修過 5 次</pre>
+  </div>
+</section>
+
+<section class="light">
+  <p class="eyebrow">加新工作</p>
+  <h2>要盯一個新工作？跟 Claude 說一聲就好</h2>
+  <p class="sub">跟 Claude 說「幫我盯著翻譯這個工作」，它會寫好下面這段設定，還會真的關掉一次，確認會自己恢復。</p>
+  <details class="more"><summary>想看設定長什麼樣（可跳過）</summary>
+  <div class="two">
+<pre class="code">{
+  "name": "翻譯（免費 AI）",
+  "check": { "type": "file_age",
+             "path": "~/translate/heartbeat" },
+  "max_age_min": 15,
+  "fix": "pgrep -f '[t]ranslate.py' &gt;/dev/null || nohup python3 ~/translate/translate.py &gt;&gt; ~/translate/log 2&gt;&amp;1 &amp;",
+  "cooldown_min": 10,
+  "max_fix_per_day": 5
+}</pre>
+    <table>
+      <tr><th>怎麼判斷有在做</th><th>適合</th></tr>
+      <tr><td>file_age</td><td>看檔案多久沒更新</td></tr>
+      <tr><td>json_time</td><td>看結果檔裡的更新時間</td></tr>
+      <tr><td>http</td><td>看網址有沒有回應</td></tr>
+      <tr><td>proc</td><td>看程式還在不在</td></tr>
+      <tr><td>script／shell</td><td>自己寫的判斷，可顯示做到哪</td></tr>
+      <tr><td>quota</td><td>AI 額度（用完顯示 <svg class="icon fire sm" aria-hidden="true"><use href="icons.svg#flame"/></svg>，不亂修）</td></tr>
+    </table>
+  </div></details>
+</section>
+
+<section id="install" class="install band">
+  <p class="eyebrow">開始使用</p>
+  <h2>兩行安裝</h2>
+  <p class="sub">在 Claude Code 裡貼上：</p>
+  <div class="copybox">
+<pre id="cmd">/plugin marketplace add JJptt1980/bg-lights
+/plugin install bg-lights@bg-lights</pre>
+    <button class="btn primary" id="copy">複製</button>
+  </div>
+  <p>裝好後跟 Claude 說：<strong>「幫我裝好 bg-lights，然後幫我盯著 ○○ 這個工作」</strong>。看板在 <code>http://127.0.0.1:8799</code>（只有你自己的電腦打得開）。</p>
+  <p class="small">需要 Python 3.8 以上。macOS 自動裝好排程；Linux 多貼一行 crontab 就好。</p>
+</section>
+
+<section class="trust deep">
+  <p class="eyebrow">你的資料</p>
+  <h2>只在你自己的電腦上跑</h2>
+  <ul class="facts">
+    <li><svg class="icon " aria-hidden="true"><use href="icons.svg#wifi-off"/></svg><b>只在本機跑</b><span>看板只開在 127.0.0.1，別人連不進來，也沒有雲端伺服器收你的資料。</span></li>
+    <li><svg class="icon " aria-hidden="true"><use href="icons.svg#user-x"/></svg><b>不收資料</b><span>沒有帳號、沒有伺服器、沒有追蹤。</span></li>
+    <li><svg class="icon " aria-hidden="true"><use href="icons.svg#box"/></svg><b>不裝套件</b><span>只用 Python 內建功能，一支程式看得完。</span></li>
+    <li><svg class="icon " aria-hidden="true"><use href="icons.svg#key"/></svg><b>不記密碼</b><span>紀錄只寫工作名稱，不寫修復指令內容。</span></li>
+  </ul>
+</section>
+
+<section class="end">
+  <img class="photo end-photo" src="photo-hero.jpg" width="1024" height="1024" loading="lazy" alt="早上在書桌前喝咖啡，筆電上的看板亮著綠燈（AI 生成圖片）">
+  <h2>讓 Claude 專心指揮，看門交給自動化。</h2>
+  <hr>
+  <a class="btn primary big" href="#install">安裝 bg-lights</a>
+  <ul class="promise"><li><svg class="icon " aria-hidden="true"><use href="icons.svg#check"/></svg>免費</li><li><svg class="icon " aria-hidden="true"><use href="icons.svg#code"/></svg>開源</li><li><svg class="icon " aria-hidden="true"><use href="icons.svg#laptop"/></svg>只跑在你自己的電腦</li></ul>
+</section>
+
+</main>
+
+<footer>
+  <p>bg-lights 是個人開源專案，不是 Anthropic 官方產品。修復指令由你自己決定，請只放你看得懂的指令。</p>
+  <p>MIT License・字型 JJSans（SIL OFL 1.1）・圖示 Lucide（ISC）・© 2026 JJptt1980</p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

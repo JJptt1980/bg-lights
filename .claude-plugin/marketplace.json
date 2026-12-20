@@ -1,0 +1,14 @@
+{
+  "name": "bg-lights",
+  "owner": {
+    "name": "JJptt1980"
+  },
+  "plugins": [
+    {
+      "name": "bg-lights",
+      "source": "./",
+      "description": "Traffic-light board + self-healing watchdog for background jobs, leaves a note for Claude's next session when a light stays red."
+    }
+  ],
+  "description": "Traffic-light board and self-healing watchdog for background jobs."
+}

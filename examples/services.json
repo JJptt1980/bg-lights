@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Demo worker",
+    "check": { "type": "file_age", "path": "~/.bg-lights/demo/heartbeat" },
+    "max_age_min": 1,
+    "fix": "pgrep -f '[d]emo-worker.sh' >/dev/null || nohup bash '${PLUGIN_ROOT}/examples/demo-worker.sh' >/dev/null 2>&1 &",
+    "cooldown_min": 1,
+    "max_fix_per_day": 5,
+    "retest_wait_sec": 3
+  },
+  {
+    "name": "Light board",
+    "check": { "type": "http", "url": "http://127.0.0.1:8799/status.json" },
+    "fix": "launchctl kickstart -k gui/$UID/io.github.bg-lights.serve",
+    "cooldown_min": 2
+  }
+]

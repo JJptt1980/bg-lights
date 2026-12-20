@@ -1,0 +1,3 @@
+🚨 bg-lights：以下燈紅了、自動修不好，請先處理（看 ~/.bg-lights/lights.log 最後幾行，修好後跑 lights.py check 確認轉綠）
+bg-lights: these lights stayed red after auto-fix:
+- Demo worker：沒在動 3 分鐘・今天自動修過 5 次（2026-12-16T15:37 起）

@@ -174,3 +174,6 @@ section > .eyebrow, .pain-text > .eyebrow { font-size: 14px; letter-spacing: .12
 }
 .more summary { cursor: pointer; font-weight: 700; min-height: 48px; line-height: 48px; color: var(--g-text); }
 .more .two { margin-top: 16px; }
+
+#why .steps p { color: var(--fg); font-size: 17px; }
+.nb { white-space: nowrap; }

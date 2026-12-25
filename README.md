@@ -26,6 +26,20 @@ bg-lights 不派工，只盯著你已經派出去的工作，每分鐘看一次�
 Claude 修好一次，就把方法寫進那個工作的修復指令，同一個問題下次自動修。
 目標：同樣的「重開一下」不要再花 Claude 的額度，額度留給真正要動腦的事。
 
+### 修好了，真的不會再發生嗎？（0.2 新增：找真因）
+
+AI 說「修好了」，過兩天又壞。所以多了一個 `why` skill：同一個問題第二次出現，就叫 Claude「**找真因**」。
+
+| 步驟 | 怎麼做 |
+|---|---|
+| 先確認尺準不準 | 查到 0 次，可能是沒發生，也可能是紀錄早被清掉 |
+| 找一個正常的來比 | 同樣的東西，為什麼那個沒壞 |
+| 修完登記 | 寫下怎麼數「又發生幾次」，並證明這把尺量得到 |
+| 每小時自動量 | 又發生 → 紅燈，而且不會自己變回綠；量不到 → 也是紅燈，不當成沒事 |
+| 不能自己說了算 | 觀察期滿，要由修的人以外的人或別家 AI 核對才能結案 |
+
+別家 AI 的核對預設是關的；你自己設定之後才會把內容送出去。
+
 ### 安裝（在 Claude Code 裡貼這兩行）
 
 ```
@@ -75,6 +89,7 @@ lights.py check ──► 每顆燈：檢查 → 壞了跑 fix → 重測
 |---|---|
 | 看所有工作狀態 | `python3 <plugin>/bin/lights.py status` |
 | 馬上檢查一輪 | `python3 <plugin>/bin/lights.py check` |
+| 看修好的問題有沒有再發生 | `python3 <plugin>/bin/why.py list` |
 | 看哪些工作在等 Claude | `python3 <plugin>/bin/lights.py wake` |
 | 開看板 | `python3 <plugin>/bin/lights.py serve` |
 | 裝排程 | `python3 <plugin>/bin/lights.py install` |
@@ -103,6 +118,11 @@ bg-lights doesn't dispatch work. It watches the jobs you already sent out, once 
 | 🔥 | free quota used up | not a failure; never "fixed", waits for quota |
 
 Once Claude fixes something by hand, it saves the fix into that job's config, so the same problem is fixed automatically next time — and costs no more Claude quota.
+
+### Is it really fixed? (new in 0.2: root causes)
+
+An AI says "fixed", and two days later it is back. When a problem shows up a second time, tell Claude "**find the root cause**" and the `why` skill takes over: check the ruler first (0 results may mean the logs are gone), compare with something healthy, fix, then register how to count recurrences.
+bg-lights measures it every hour. Came back → red, and it never turns green by itself. Cannot measure → red too, never "zero". When the watching time is over, someone other than the fixer has to confirm before it closes. Asking other AIs for that second opinion is off until you configure it.
 
 ### Install (paste in Claude Code)
 

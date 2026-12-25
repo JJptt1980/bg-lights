@@ -1,10 +1,10 @@
 {
   "name": "bg-lights",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Traffic-light board for your background jobs: a watchdog checks every service each minute, auto-fixes it, and leaves a note for Claude's next session when it can't. 背景服務紅綠燈看板：每分鐘檢查、壞了自動修、修不好就留提醒給 Claude。",
   "author": { "name": "JJptt1980" },
   "homepage": "https://github.com/JJptt1980/bg-lights",
   "repository": "https://github.com/JJptt1980/bg-lights",
   "license": "MIT",
-  "keywords": ["watchdog", "monitoring", "dashboard", "launchd", "background-jobs"]
+  "keywords": ["watchdog", "monitoring", "dashboard", "launchd", "background-jobs", "root-cause"]
 }
